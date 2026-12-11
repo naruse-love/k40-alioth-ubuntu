@@ -73,6 +73,15 @@ make defconfig sm8250.config
   --enable USB_CONFIGFS \
   --enable USB_CONFIGFS_NCM \
   --enable USB_CONFIGFS_RNDIS \
+  --enable BT \
+  --enable BT_RFCOMM \
+  --enable BT_RFCOMM_TTY \
+  --enable BT_BNEP \
+  --enable BT_BNEP_MC_FILTER \
+  --enable BT_BNEP_PROTO_FILTER \
+  --enable BT_HIDP \
+  --module BT_HCIUART \
+  --module BT_QCA \
   --module ATH11K \
   --module ATH11K_PCI
 
