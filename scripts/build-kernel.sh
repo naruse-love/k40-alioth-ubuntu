@@ -73,6 +73,7 @@ make defconfig sm8250.config
   --enable USB_CONFIGFS \
   --enable USB_CONFIGFS_NCM \
   --enable USB_CONFIGFS_RNDIS \
+  --enable RFKILL \
   --enable BT \
   --enable BT_RFCOMM \
   --enable BT_RFCOMM_TTY \
@@ -86,6 +87,11 @@ make defconfig sm8250.config
   --module ATH11K_PCI
 
 make olddefconfig
+grep -q '^CONFIG_RFKILL=y$' .config
+grep -q '^CONFIG_BT=y$' .config
+grep -q '^CONFIG_BT_RFCOMM=y$' .config
+grep -q '^CONFIG_BT_BNEP=y$' .config
+grep -q '^CONFIG_BT_HIDP=y$' .config
 make -j"$(nproc)" Image Image.gz dtbs modules
 
 KVER="$(make -s kernelrelease)"
@@ -97,5 +103,6 @@ cp .config "$OUT_DIR/kernel.config"
 
 rm -rf "$OUT_DIR/modules"
 make INSTALL_MOD_PATH="$OUT_DIR/modules" INSTALL_MOD_STRIP=1 modules_install
+rm -rf "$OUT_DIR/modules/lib/modules/$KVER/build" "$OUT_DIR/modules/lib/modules/$KVER/source"
 
 ls -lh "$OUT_DIR"
